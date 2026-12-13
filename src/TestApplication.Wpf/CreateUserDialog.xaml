@@ -1,0 +1,42 @@
+<Window x:Class="TestApplication.Wpf.CreateUserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create User" Height="360" Width="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="First Name"/>
+            <TextBox x:Name="FirstNameTextBox" AutomationProperties.AutomationId="FirstNameTextBox"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,0,0,8">
+            <TextBlock Text="Last Name"/>
+            <TextBox x:Name="LastNameTextBox" AutomationProperties.AutomationId="LastNameTextBox"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="0,0,0,8">
+            <TextBlock Text="Email"/>
+            <TextBox x:Name="EmailTextBox" AutomationProperties.AutomationId="EmailTextBox"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Margin="0,0,0,8">
+            <TextBlock Text="Role"/>
+            <ComboBox x:Name="RoleComboBox" AutomationProperties.AutomationId="RoleComboBox">
+                <ComboBoxItem Content="User" IsSelected="True"/>
+                <ComboBoxItem Content="Admin"/>
+            </ComboBox>
+        </StackPanel>
+        <CheckBox x:Name="ActiveCheckBox" Grid.Row="4" AutomationProperties.AutomationId="ActiveCheckBox"
+                  Content="Active" IsChecked="True" Margin="0,4,0,12"/>
+        <TextBlock x:Name="ValidationText" AutomationProperties.AutomationId="ValidationText"
+                   Grid.Row="5" Foreground="DarkRed" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" AutomationProperties.AutomationId="SaveButton"
+                    Content="Save" Width="90" Height="28" Click="SaveButton_Click"/>
+            <Button x:Name="CancelButton" AutomationProperties.AutomationId="CancelButton"
+                    Content="Cancel" Width="90" Height="28" Margin="8,0,0,0" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
