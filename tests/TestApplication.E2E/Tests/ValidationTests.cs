@@ -21,6 +21,15 @@ public sealed class ValidationTests : TestBase
     [Fact]
     public void CreateUser_InvalidEmail_ShowsValidationMessage()
     {
-        throw new NotImplementedException("TODO: реалізуйте сценарій.");
+        const string invalidEmail = "not-an-email";
+
+        MainWindow.ClickAddUser();
+        CreateUserDialog.FillForm("Andrii", "Kobylianskyi", invalidEmail);
+        CreateUserDialog.ClickSave();
+
+        var message = CreateUserDialog.WaitForValidationMessage();
+        Assert.Contains("email", message, StringComparison.OrdinalIgnoreCase);
+        CreateUserDialog.ClickCancel();
+        Assert.False(MainWindow.ContainsUserWithEmail("not-an-email"));
     }
 }
