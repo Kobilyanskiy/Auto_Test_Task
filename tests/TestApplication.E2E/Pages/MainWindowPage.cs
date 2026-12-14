@@ -28,4 +28,11 @@ public sealed class MainWindowPage
 
     public bool WaitForStatusContaining(string text, int timeoutMs = 5000) =>
         Wait.Until(() => GetStatus().Contains(text, StringComparison.OrdinalIgnoreCase), timeoutMs);
+    
+    public int CountUsersWithEmail(string email)
+    {
+        var grid = _driver.WaitById(UsersGrid).Raw.AsDataGridView();
+        return grid.Rows.Count(row => row.Cells.Any(cell =>
+            string.Equals(cell.Value?.ToString(), email, StringComparison.OrdinalIgnoreCase)));
+    }
 }
