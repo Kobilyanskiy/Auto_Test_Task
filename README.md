@@ -100,3 +100,6 @@ Docker потрібен лише для PostgreSQL.
 
 **API / Swagger:**
 `http://localhost:5080/swagger`
+
+## Документація до тестів
+Див. [TESTS_DOCUMENTATION.md](TESTS_DOCUMENTATION.md)
