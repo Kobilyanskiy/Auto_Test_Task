@@ -29,7 +29,7 @@ public sealed class CreateUserDialogPage
     public void ClickCancel() => _driver.WaitById(CancelButton).Click();
     public string GetValidationMessage() => _driver.WaitById(ValidationText).Text;
 
-        public string WaitForValidationMessage(int timeoutMs = 5000)
+    public string WaitForValidationMessage(int timeoutMs = 5000)
     {
         var message = "";
         Wait.Until(() => !string.IsNullOrWhiteSpace(message = GetValidationMessage()), timeoutMs);

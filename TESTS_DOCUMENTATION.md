@@ -47,14 +47,14 @@ Build succeeded in 24,1s
 
 **Кроки:**
 1. Натиснути **Add User**.
-2. Заповнити форму: `Ivan` / `Petrenko` / `not-an-email`.
+2. Заповнити форму з `invalidEmail`.
 3. Натиснути **Save**.
 4. Дочекатися повідомлення валідації.
 5. Закрити діалог (**Cancel**).
 
 **Очікуваний результат:**
-- `ValidationText` містить слово `email` (API повертає `Email is invalid.`).
-- Користувача з email `not-an-email` немає в таблиці.
+- У діалозі (`ValidationText`) з'являється повідомлення `Email is invalid.`. Валідацію виконує API, WPF лише показує текст помилки з відповіді.
+- Користувача з email `invalidEmail` немає в таблиці.
 
 ---
 
@@ -73,8 +73,9 @@ Build succeeded in 24,1s
 6. Закрити діалог (**Cancel**).
 
 **Очікуваний результат:**
-- Повідомлення містить одне з ключових слів: `email`, `duplicate`, `conflict`, `already exists` (API повертає HTTP 409 `A user with email '...' already exists.`).
-- У таблиці рівно **один** користувач з цим email.
+- У діалозі (`ValidationText`) з'являється повідомлення `A user with email '...' already exists.` (API повертає HTTP 409, WPF показує текст з поля `detail`).
+- У таблиці рівно **один** користувач з цим email (`CountUsersWithEmail(email) == 1`).
+- У таблиці загалом рівно **один** користувач (`GetUserCount() == 1`). Ця перевірка спирається на те, що `E2EFixture` очищає базу перед запуском тестового класу (див. «Знайдені проблеми», п. 3).
 
 ---
 
